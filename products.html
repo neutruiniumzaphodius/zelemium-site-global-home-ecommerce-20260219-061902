@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Global Artisan Marketplace – handcrafted products, sustainable practices, and stories from artisans worldwide.">
+  <meta name="keywords" content="artisan, marketplace, handcrafted, sustainable, global trade">
+  <meta name="author" content="Global Artisan Marketplace Team">
+  <title>Global Artisan Marketplace – Handcrafted Products & Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-primary: 'Inter', sans-serif;
+      --color-bg: #f5f5f5;
+      --color-primary: #2c3e50;
+      --color-secondary: #34495e;
+      --color-accent: #e67e22;
+      --color-light: #ffffff;
+      --color-dark: #222222;
+      --radius: 8px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-primary);
+      background: var(--color-bg);
+      color: var(--color-dark);
+      line-height: 1.6;
+    }
+    a { color: var(--color-primary); text-decoration: none; }
+    a:hover, a:focus { text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: -999px;
+      background: var(--color-primary);
+      color: var(--color-light);
+      padding: .5rem 1rem;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    header { background: var(--color-primary); color: var(--color-light); }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; }
+    nav ul { display: flex; gap: 1.5rem; list-style: none; }
+    nav a { color: var(--color-light); font-weight: 600; }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--color-light);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .hero {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      color: var(--color-light);
+      text-align: center;
+      padding: 6rem 1rem;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: .5rem; }
+    .hero p { font-size: 1.2rem; margin-bottom: 1.5rem; }
+    .hero .cta {
+      background: var(--color-accent);
+      border: none;
+      color: var(--color-light);
+      padding: .75rem 1.5rem;
+      font-size: 1rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .hero .cta:hover, .hero .cta:focus { background: #d35400; }
+    .filters {
+      background: var(--color-light);
+      padding: 1.5rem;
+      margin: -3rem auto 2rem;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      max-width: 1200px;
+    }
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .filter-header h2 { font-size: 1.25rem; }
+    .filter-toggle {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .filter-options { display: none; margin-top: 1rem; }
+    .filter-options[aria-hidden="false"] { display: block; }
+    .filter-group { margin-bottom: 1rem; }
+    .filter-group label { display: block; margin-bottom .25rem; font-weight: 600; }
+    .filter-group select,
+    .filter-group input[type="range"] { width: 100%; }
+    .product-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    .product-card {
+      background: var(--color-light);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 6px rgba(0,0,0,.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card img { width: 100%; height: 200px; object-fit: cover; }
+    .product-card .info { padding: 1rem; flex-grow: 1; }
+    .product-card h3 { font-size: 1.125rem; margin-bottom: .5rem; }
+    .product-card p { margin-bottom: .5rem; }
+    .product-card .price { font-weight: 700; color: var(--color-accent); }
+    .product-card button {
+      background: var(--color-primary);
+      color: var(--color-light);
+      border: none;
+      padding: .75rem;
+      width: 100%;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .product-card button:hover,
+    .product-card button:focus { background: var(--color-secondary); }
+    .contact-section {
+      background: var(--color-light);
+      padding: 2rem 1rem;
+    }
+    .contact-section h2 { text-align: center; margin-bottom: 1rem; }
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1rem;
+    }
+    .contact-form label { font-weight: 600; }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: .5rem;
+      border: 1px solid #ccc;
+      border-radius: var(--radius);
+    }
+    .contact-form button {
+      background: var(--color-accent);
+      color: var(--color-light);
+      border: none;
+      padding: .75rem 1.5rem;
+      cursor: pointer;
+      border-radius: var(--radius);
+      font-weight: 600;
+    }
+    .contact-form button:hover,
+    .contact-form button:focus { background: #d35400; }
+    footer {
+      background: var(--color-primary);
+      color: var(--color-light);
+      text-align: center;
+      padding: 1rem;
+    }
+    @media (max-width: 768px) {
+      nav ul { display: none; flex-direction: column; background: var(--color-primary); position: absolute; top: 100%; left: 0; right: 0; }
+      nav ul.show { display: flex; }
+      .hamburger { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="nav-container">
+      <div class="logo" aria-label="Global Artisan Marketplace">Global Artisan Marketplace</div>
+      <button class="hamburger" aria-label="Open navigation menu" aria-controls="primary-nav" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="our-stories.html">Our Stories</a></li>
+          <li><a href="products.html" aria-current="page">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="policies.html">Policies</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">Crafted by Artisans, Inspired by You</h1>
+        <p>Discover the stories behind every handcrafted treasure.</p>
+        <button class="cta">Explore Our Collection</button>
+      </div>
+    </section>
+
+    <section class="filters" aria-labelledby="filter-heading">
+      <div class="filter-header">
+        <h2 id="filter-heading">Filter Products</h2>
+        <button class="filter-toggle" aria-controls="filter-options" aria-expanded="false" aria-label="Toggle filter options">
+          <i data-lucide="chevron-down"></i>
+        </button>
+      </div>
+      <div id="filter-options" class="filter-options" aria-hidden="true">
+        <div class="filter-group">
+          <label for="category-select">Category</label>
+          <select id="category-select" name="category">
+            <option value="">All Categories</option>
+            <option value="home-decor">Home Decor</option>
+            <option value="fashion">Fashion</option>
+            <option value="accessories">Accessories</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="price-range">Price Range ($)</label>
+          <input type="range" id="price-range" name="price" min="0" max="500" step="10" aria-valuemin="0" aria-valuemax="500" aria-valuenow="250">
+        </div>
+        <div class="filter-group">
+          <label for="material-select">Material</label>
+          <select id="material-select" name="material">
+            <option value="">All Materials</option>
+            <option value="wood">Wood</option>
+            <option value="ceramic">Ceramic</option>
+            <option value="textile">Textile</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-grid" aria-label="Product list">
+      <article class="product-card">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1517638851339-6b5c2d1c9e5d?auto=format&fit=crop&w=800&q=80" alt="Handwoven basket made from reclaimed wood">
+          <figcaption>
+            <h3>Handwoven Basket</h3>
+            <p>Reclaimed wood, natural dyes</p>
+            <p class="price">$45</p>
+          </figcaption>
+        </figure>
+        <button type="button">Add to Cart</button>
+      </article>
+
+      <article class="product-card">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80" alt="Organic cotton scarf with hand-embroidered details">
+          <figcaption>
+            <h3>Organic Cotton Scarf</h3>
+            <p>Cotton, hand-embroidered</p>
+            <p class="price">$30</p>
+          </figcaption>
+        </figure>
+        <button type="button">Add to Cart</button>
+      </article>
+
+      <article class="product-card">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1515548211762-5f2a2d9d6c5b?auto=format&fit=crop&w=800&q=80" alt="Ceramic tea set with traditional patterns">
+          <figcaption>
+            <h3>Ceramic Tea Set</h3>
+            <p>Ceramic, traditional patterns</p>
+            <p class="price">$120</p>
+          </figcaption>
+        </figure>
+        <button type="button">Add to Cart</button>
+      </article>
+
+      <article class="product-card">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1511974035430-5de47d3b95da?auto=format&fit=crop&w=800&q=80" alt="Leather journal with recycled paper pages">
+          <figcaption>
+            <h3>Leather Journal</h3>
+            <p>Leather, recycled paper</p>
+            <p class="price">$55</p>
+          </figcaption>
+        </figure>
+        <button type="button">Add to Cart</button>
+      </article>
+
+      <article class="product-card">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1492724441997-5dc865305c70?auto=format&fit=crop&w=800&q=80" alt="Handcrafted wooden puzzle for children">
+          <figcaption>
+            <h3>Wooden Puzzle</h3>
+            <p>Wood, child-safe finish</p>
+            <p class="price">$25</p>
+          </figcaption>
+        </figure>
+        <button type="button">Add to Cart</button>
+      </article>
+
+      <article class="product-card">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1504198266285-1653a0d0e7f1?auto=format&fit=crop&w=800&q=80" alt="Eco-friendly reusable water bottle">
+          <figcaption>
+            <h3>Reusable Water Bottle</h3>
+            <p>Stainless steel, bamboo cap</p>
+            <p class="price">$35</p>
+          </figcaption>
+        </figure>
+        <button type="button">Add to Cart</button>
+      </article>
+    </section>
+
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in Touch</h2>
+      <form class="contact-form" action="#" method="post" aria-label="Contact form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject" required>
+          <option value="">Select a topic</option>
+          <option value="product-inquiry">Product Inquiry</option>
+          <option value="order-support">Order Support</option>
+          <option value="general-feedback">General Feedback</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Global Artisan Marketplace. All rights reserved.</p>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.263.1"></script>
+  <script defer>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Hamburger menu toggle
+    const hamburgerBtn = document.querySelector('.hamburger');
+    const primaryNav = document.getElementById('primary-nav');
+    const navLinks = primaryNav.querySelector('ul');
+
+    hamburgerBtn.addEventListener('click', () => {
+      const expanded = hamburgerBtn.getAttribute('aria-expanded') === 'true' || false;
+      hamburgerBtn.setAttribute('aria-expanded', !expanded);
+      navLinks.classList.toggle('show');
+    });
+
+    // Filter panel toggle
+    const filterToggleBtn = document.querySelector('.filter-toggle');
+    const filterOptions = document.getElementById('filter-options');
+
+    filterToggleBtn.addEventListener('click', () => {
+      const expanded = filterToggleBtn.getAttribute('aria-expanded') === 'true';
+      filterToggleBtn.setAttribute('aria-expanded', !expanded);
+      const hidden = filterOptions.getAttribute('aria-hidden') === 'true';
+      filterOptions.setAttribute('aria-hidden', !hidden);
+    });
+  </script>
+</body>
+</html>

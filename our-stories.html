@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Stories - Global Handicrafts</title>
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #34495e;
+      --accent-color: #e67e22;
+      --light-bg: #f9f9f9;
+      --text-color: #2c3e50;
+      --link-color: #e67e22;
+      --link-hover: #d35400;
+      --border-radius: 4px;
+      --transition: 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      background-color: var(--light-bg);
+      color: var(--text-color);
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover,
+    a:focus {
+      color: var(--link-hover);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary-color);
+      color: #fff;
+      padding: 8px 16px;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    header {
+      background: var(--primary-color);
+      color: #fff;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-list a {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .nav-list a:hover,
+    .nav-list a:focus {
+      text-decoration: underline;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h1, h2 {
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .story-list,
+    .profile-grid,
+    .gallery-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .story-list {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .profile-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    article, figure {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: transform var(--transition);
+    }
+
+    article:hover,
+    figure:hover {
+      transform: translateY(-4px);
+    }
+
+    article img,
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .story-content,
+    .profile-content,
+    figcaption {
+      padding: 0.75rem;
+    }
+
+    .story-content h3,
+    .profile-content h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      color: var(--secondary-color);
+    }
+
+    .profile-content p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    footer {
+      background: var(--primary-color);
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-list {
+        flex-direction: column;
+        background: var(--secondary-color);
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        padding: 1rem;
+        display: none;
+        border-radius: var(--border-radius);
+      }
+
+      .nav-list.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="logo">Global Handicrafts</div>
+    <button class="hamburger" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+      &#9776;
+    </button>
+    <nav id="primary-navigation" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="our-stories.html" aria-current="page">Our Stories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="collection-stories">
+      <h1>Our Stories</h1>
+
+      <h2>Collection Stories</h2>
+      <div class="story-list">
+        <article>
+          <figure>
+            <img src="https://images.pexels.com/photos/1152971/pexels-photo-1152971.jpeg" alt="Andaman Island market with local artisans">
+            <figcaption>The Andaman Islands</figcaption>
+          </figure>
+          <div class="story-content">
+            <h3>Andaman Islands</h3>
+            <p>Explore the rich cultural heritage of the Andaman Islands through their unique handicrafts.</p>
+          </div>
+        </article>
+
+        <article>
+          <figure>
+            <img src="https://images.pexels.com/photos/1021273/pexels-photo-1021273.jpeg" alt="Traditional Nepalese woven basket">
+            <figcaption>Nepal</figcaption>
+          </figure>
+          <div class="story-content">
+            <h3>Nepal</h3>
+            <p>Discover the intricate patterns and techniques used in Nepalese weaving.</p>
+          </div>
+        </article>
+
+        <article>
+          <figure>
+            <img src="https://images.pexels.com/photos/1152971/pexels-photo-1152971.jpeg" alt="Kenyan beadwork displayed on a wooden board">
+            <figcaption>Kenya</figcaption>
+          </figure>
+          <div class="story-content">
+            <h3>Kenya</h3>
+            <p>Learn about the vibrant beadwork traditions that reflect Kenyan culture.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="artisan-profiles">
+      <h2>Artisan Profiles</h2>
+      <div class="profile-grid">
+        <article>
+          <figure>
+            <img src="https://images.pexels.com/photos/1021273/pexels-photo-1021273.jpeg" alt="Artisan creating a hand-woven basket">
+            <figcaption>Artisan at work</figcaption>
+          </figure>
+          <div class="profile-content">
+            <h3>John Doe</h3>
+            <p>John specializes in traditional Andaman Island weaving techniques, preserving centuries-old practices.</p>
+          </div>
+        </article>
+
+        <article>
+          <figure>
+            <img src="https://images.pexels.com/photos/1152971/pexels-photo-1152971.jpeg" alt="Artisan crafting wooden carvings">
+            <figcaption>Wooden carving</figcaption>
+          </figure>
+          <div class="profile-content">
+            <h3>Jane Smith</h3>
+            <p>Jane's expertise lies in Kenyan beadwork, blending modern designs with traditional motifs.</p>
+          </div>
+        </article>
+
+        <article>
+          <figure>
+            <img src="https://images.pexels.com/photos/1152971/pexels-photo-1152971.jpeg" alt="Artisan preparing traditional Nepalese fabric">
+            <figcaption>Fabric preparation</figcaption>
+          </figure>
+          <div class="profile-content">
+            <h3>Emily Chen</h3>
+            <p>Emily brings a fresh perspective to Nepalese textiles, incorporating contemporary patterns.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <div class="gallery-grid">
+        <figure>
+          <img src="https://images.pexels.com/photos/1021273/pexels-photo-1021273.jpeg" alt="Close-up of a hand-woven Andaman textile">
+          <figcaption>Andaman Textile Detail</figcaption>
+        </figure>
+
+        <figure>
+          <img src="https://images.pexels.com/photos/1152971/pexels-photo-1152971.jpeg" alt="Colorful Kenyan bead necklace">
+          <figcaption>Kenyan Bead Necklace</figcaption>
+        </figure>
+
+        <figure>
+          <img src="https://images.pexels.com/photos/1021273/pexels-photo-1021273.jpeg" alt="Traditional Nepalese woven rug">
+          <figcaption>Nepalese Rug</figcaption>
+        </figure>
+
+        <figure>
+          <img src="https://images.pexels.com/photos/1152971/pexels-photo-1152971.jpeg" alt="Artisan arranging beads for a Kenyan bracelet">
+          <figcaption>Bead Arrangement</figcaption>
+        </figure>
+
+        <figure>
+          <img src="https://images.pexels.com/photos/1021273/pexels-photo-1021273.jpeg" alt="Andaman Island market stall with handcrafted items">
+          <figcaption>Market Stall</figcaption>
+        </figure>
+
+        <figure>
+          <img src="https://images.pexels.com/photos/1152971/pexels-photo-1152971.jpeg" alt="Close-up of Nepalese fabric pattern">
+          <figcaption>Fabric Pattern</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Global Handicrafts. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navList = document.querySelector('.nav-list');
+
+    hamburger.addEventListener('click', () => {
+      const expanded = hamburger.getAttribute('aria-expanded') === 'true' || false;
+      hamburger.setAttribute('aria-expanded', !expanded);
+      navList.classList.toggle('show');
+    });
+
+    // Close navigation when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !navList.contains(e.target) && navList.classList.contains('show')) {
+        navList.classList.remove('show');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>
